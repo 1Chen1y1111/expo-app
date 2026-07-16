@@ -1,15 +1,16 @@
 import * as ImagePicker from "expo-image-picker";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { ImageSourcePropType, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 
 import Button from "@/components/expo-demo/Button";
 import CircleButton from "@/components/expo-demo/CircleButton";
 import EmojiList from "@/components/expo-demo/EmojiList";
 import EmojiPicker from "@/components/expo-demo/EmojiPicker";
+import EmojiSticker from "@/components/expo-demo/EmojiSticker";
 import IconButton from "@/components/expo-demo/IconButton";
 import ImageViewer from "@/components/expo-demo/ImageViewer";
 import { useState } from "react";
@@ -58,7 +59,7 @@ export default function AboutScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <GestureHandlerRootView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.heroSection}>
           <View style={styles.imageContainer}>
@@ -66,6 +67,9 @@ export default function AboutScreen() {
               imgSource={PlaceholderImage}
               selectedImage={selectedImage}
             />
+            {pickedEmoji && (
+              <EmojiSticker imageSize={40} stickerSource={pickedEmoji} />
+            )}
           </View>
 
           {showAppOptions ? (
@@ -99,7 +103,7 @@ export default function AboutScreen() {
           </EmojiPicker>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </GestureHandlerRootView>
   );
 }
 
