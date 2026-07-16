@@ -46,6 +46,7 @@ minimumReleaseAgeExclude:
   - expo@57.0.6
   - expo-image-loader@57.0.1
   - expo-image-picker@57.0.4
+  - expo-media-library@57.0.2
 
 overrides:
   lightningcss: "1.30.1"

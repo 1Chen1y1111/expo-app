@@ -1,5 +1,7 @@
 import * as ImagePicker from "expo-image-picker";
+import { Asset } from "expo-media-library";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { captureRef } from "react-native-view-shot";
 
 import { ImageSourcePropType, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,7 +15,7 @@ import EmojiPicker from "@/components/expo-demo/EmojiPicker";
 import EmojiSticker from "@/components/expo-demo/EmojiSticker";
 import IconButton from "@/components/expo-demo/IconButton";
 import ImageViewer from "@/components/expo-demo/ImageViewer";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const PlaceholderImage = require("@/assets/images/background-image.png");
 
@@ -26,6 +28,16 @@ export default function AboutScreen() {
   const [pickedEmoji, setPickedEmoji] = useState<
     ImageSourcePropType | undefined
   >(undefined);
+
+  const imageRef = useRef<View>(null);
+  const [permissionResponse, requestPermission] =
+    ImagePicker.useMediaLibraryPermissions();
+
+  useEffect(() => {
+    if (!permissionResponse?.granted) {
+      requestPermission();
+    }
+  }, []);
 
   const pickImageAsync = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -55,14 +67,30 @@ export default function AboutScreen() {
   };
 
   const onSaveImageAsync = async () => {
-    // we will implement this later
+    try {
+      const localUri = await captureRef(imageRef, {
+        height: 440,
+        quality: 1,
+      });
+
+      await Asset.create(localUri);
+      if (localUri) {
+        alert("Saved!");
+      }
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   return (
     <GestureHandlerRootView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.heroSection}>
-          <View style={styles.imageContainer}>
+          <View
+            ref={imageRef}
+            collapsable={false}
+            style={styles.imageContainer}
+          >
             <ImageViewer
               imgSource={PlaceholderImage}
               selectedImage={selectedImage}
